@@ -1,0 +1,12 @@
+{
+  "evaluated_at": "2026-12-01T09:15:00+08:00",
+  "handover": "../handover_baseline.json",
+  "inventory": "../inventory_east_closed.json",
+  "issuance": "../issuance",
+  "item_constraints": {},
+  "operator": "保管人·周慎",
+  "placement": "../placement_baseline.json",
+  "review_report": "../baseline/review/review_report.json",
+  "sheet": "../baseline/sheet.json",
+  "work_order_id": "WO-FIRE-EAST-CLOSED"
+}

@@ -1,0 +1,73 @@
+{
+  "findings": [
+    {
+      "allowed_box_ids": null,
+      "dimensions_mm": [
+        144.0,
+        128.0
+      ],
+      "lining_basis": "无受潮修补标签",
+      "object_sha256": "644cae12f962c09c80b4aee757a1de3eb99323fe237200c95d948057545c7c15",
+      "original_range": [
+        448,
+        592,
+        736,
+        848
+      ],
+      "piece_id": "sample_a",
+      "placed_at": "2026-12-01T09:10:00+08:00",
+      "placed_by": "原版印样验证室·落位验版员",
+      "px_per_mm": 2,
+      "received_size": [
+        512,
+        576
+      ],
+      "repair_labels": [],
+      "required_lining_id": "LIN-STANDARD",
+      "source": {
+        "comp": 0,
+        "edition": 0,
+        "issuance": null
+      },
+      "title": "样件甲·c0-e0 签版正本"
+    },
+    {
+      "allowed_box_ids": null,
+      "dimensions_mm": [
+        144.0,
+        128.0
+      ],
+      "lining_basis": "落位结果记录受潮修补标签，配普通通用防潮衬层 LIN-DAMP；东西盒均有",
+      "object_sha256": "7b4fd4ce75bfd7444cbedf03541fa88461445e50928d0dc5ae8d06a7a55496d1",
+      "original_range": [
+        480,
+        592,
+        768,
+        848
+      ],
+      "piece_id": "sample_b",
+      "placed_at": "2026-12-01T09:10:00+08:00",
+      "placed_by": "原版印样验证室·落位验版员",
+      "px_per_mm": 2,
+      "received_size": [
+        288,
+        256
+      ],
+      "repair_labels": [
+        "damp_repair"
+      ],
+      "required_lining_id": "LIN-DAMP",
+      "source": {
+        "comp": 0,
+        "edition": 1,
+        "issuance": null
+      },
+      "title": "样件乙·c0-e1 实裁互备本"
+    }
+  ],
+  "format": "platedoc-placement-v1",
+  "issued_at": "2026-12-01T09:12:00+08:00",
+  "public_key": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+  "signature_hex": "5d00afe656035a3070515f27a66b1056c34aaa05482d8c37f1081dedf249c1dd25f2ddffe30305b9de9911ca6118b98404a91604897c642b07ff7e367d0dcb0e",
+  "work_order_id": "WO-FIRE-BASE-001"
+}

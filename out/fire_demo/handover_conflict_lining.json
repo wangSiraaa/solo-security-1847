@@ -1,0 +1,47 @@
+{
+  "depository": "库藏方·成套交接单",
+  "format": "library-set-handover-v1",
+  "handover_id": "HO-FIRE-2026-CONFLICT-LINING",
+  "issued_at": "2026-12-01T08:30:00+08:00",
+  "note": "两片真实样件来自同一构图 c0 的两个签版/实裁版次，互为备份册系",
+  "protected_items": [
+    {
+      "backup_role": "primary",
+      "declared_source": {
+        "comp": 0,
+        "edition": 0,
+        "issuance": "out/fire_demo/issuance"
+      },
+      "indivisible": true,
+      "piece_ids": [
+        "sample_a"
+      ],
+      "protected_item_id": "PI-HUA-C0-E0",
+      "separation": "same_series_different_fire_zones",
+      "series_id": "SER-HUA-C0-BACKUP",
+      "title": "《教学纹样》c0 册系 e0 签版正本（样件甲）"
+    },
+    {
+      "backup_role": "backup",
+      "declared_source": {
+        "comp": 0,
+        "edition": 1,
+        "issuance": "out/fire_demo/issuance"
+      },
+      "indivisible": true,
+      "piece_ids": [
+        "sample_b_recut"
+      ],
+      "protected_item_id": "PI-HUA-C0-E1-RECUT",
+      "separation": "same_series_different_fire_zones",
+      "series_id": "SER-HUA-C0-BACKUP",
+      "title": "《教学纹样》c0 册系 e1 实裁互备本（样件乙）"
+    }
+  ],
+  "series": {
+    "SER-HUA-C0-BACKUP": {
+      "name": "同构图 c0 互为备份册系（e0/e1）",
+      "rule": "同册系备份必须分入不同火隔区"
+    }
+  }
+}

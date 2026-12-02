@@ -1,0 +1,106 @@
+{
+  "pieces": [
+    {
+      "approximate_range": [
+        96,
+        96,
+        320,
+        256
+      ],
+      "attribution": [],
+      "composition_confidence": 0.366,
+      "composition_guess": 0,
+      "crc_failures": 0,
+      "discriminating_blocks": [
+        {
+          "discriminating_blocks": [
+            {
+              "block": [
+                6,
+                9
+              ],
+              "region": [
+                192,
+                288,
+                224,
+                320
+              ],
+              "tile": 35
+            },
+            {
+              "block": [
+                9,
+                9
+              ],
+              "region": [
+                288,
+                288,
+                320,
+                320
+              ],
+              "tile": 36
+            }
+          ],
+          "edition": 0
+        },
+        {
+          "discriminating_blocks": [
+            {
+              "block": [
+                7,
+                9
+              ],
+              "region": [
+                224,
+                288,
+                256,
+                320
+              ],
+              "tile": 35
+            },
+            {
+              "block": [
+                4,
+                9
+              ],
+              "region": [
+                128,
+                288,
+                160,
+                320
+              ],
+              "tile": 34
+            }
+          ],
+          "edition": 1
+        }
+      ],
+      "distinct_content_evidence": 0,
+      "localisation": null,
+      "location_confidence": "approximate (public protected rectangle)",
+      "marks_detected": 0,
+      "marks_valid": 0,
+      "needs_another_sample": true,
+      "notes": [
+        "composition fixed from palette as comp 0; edition still undetermined",
+        "cut any one listed discriminating block to tell editions 0, 1 apart",
+        "visible area is a protected colour region: no edition mark allowed here; request another sample from a permitted area"
+      ],
+      "piece_id": "unclear_piece",
+      "protected_overlap": true,
+      "size": [
+        272,
+        208
+      ],
+      "source_sha256": "07f3dec5f096e3890426f5ba12191f0224e57fee7322ff51a490dee1a29b0658",
+      "verdict": "undecidable"
+    }
+  ],
+  "summary": {
+    "attributed": 0,
+    "issuance": "/workspace/out/fire_demo/issuance",
+    "manifest_signature_valid": true,
+    "need_another_sample": 1,
+    "pieces_reviewed": 1
+  }
+}

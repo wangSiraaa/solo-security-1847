@@ -1,0 +1,12 @@
+{
+  "evaluated_at": "2026-12-01T09:15:00+08:00",
+  "handover": "../handover_conflict_lining.json",
+  "inventory": "../inventory_conflict_lining.json",
+  "issuance": "../issuance",
+  "item_constraints": {},
+  "operator": "保管人·周慎",
+  "placement": "../placement_conflict_lining.json",
+  "review_report": "../conflict_lining/review/review_report.json",
+  "sheet": "../conflict_lining/sheet.json",
+  "work_order_id": "WO-FIRE-CONFLICT-LINING"
+}

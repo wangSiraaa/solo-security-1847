@@ -1,0 +1,134 @@
+========================================================================
+消防隔柜端到端演示 / fire-separated cabinet workflow
+========================================================================
+
+[1] 原入口：发行签版样 run
+
+$ /usr/bin/python3 /workspace/issued.py --out /workspace/out/fire_demo/issuance --comps 0 --editions 0,1
+发行完成 / issuance complete
+  out: /workspace/out/fire_demo/issuance | editions: 2 | signed: 82996a7424f1e993...
+
+[2] 用普通裁片工具制作两片真实样件（旋转/放大仍可验源）
+sample_a c0-e0 -> {'rect': [448, 592, 736, 848], 'received_size': [512, 576], 'sha256': '644cae12f962c09c80b4aee757a1de3eb99323fe237200c95d948057545c7c15'}
+sample_b c0-e1 -> {'rect': [480, 592, 768, 848], 'received_size': [288, 256], 'sha256': '7b4fd4ce75bfd7444cbedf03541fa88461445e50928d0dc5ae8d06a7a55496d1'}
+
+[3] 普通验版入口复核两片
+
+$ /usr/bin/python3 /workspace/verify.py --issuance /workspace/out/fire_demo/issuance --sheet /workspace/out/fire_demo/baseline/sheet.json --out /workspace/out/fire_demo/baseline/review
+复核完成 / review complete
+  pieces: 2 | attributed: 2 | need-another-sample: 0 | manifest-valid: True
+baseline review: {'sample_a': {'verdict': 'attributed', 'edition': 0, 'range': [448, 592, 736, 848]}, 'sample_b': {'verdict': 'attributed', 'edition': 1, 'range': [480, 592, 768, 848]}}
+
+[4] 新版重裁第二件（本次签过的实物为准）
+
+$ /usr/bin/python3 /workspace/verify.py --issuance /workspace/out/fire_demo/issuance --sheet /workspace/out/fire_demo/conflict_lining/sheet.json --out /workspace/out/fire_demo/conflict_lining/review
+复核完成 / review complete
+  pieces: 2 | attributed: 2 | need-another-sample: 0 | manifest-valid: True
+recut review: {'sample_a': 'attributed', 'sample_b_recut': 'attributed'} ({'rect': [480, 592, 768, 848], 'received_size': [512, 576], 'sha256': '8ad5195e7227ae658789df83c174ea9e0cdba353c66b1afc21bc272cb63b9daa'})
+
+[5] 缺源/不可定源样例：保护色片走普通验版仍不可定版
+
+$ /usr/bin/python3 /workspace/verify.py --issuance /workspace/out/fire_demo/issuance --sheet /workspace/out/fire_demo/anomalies/sheet_unclear.json --out /workspace/out/fire_demo/anomalies/review_unclear
+复核完成 / review complete
+  pieces: 1 | attributed: 0 | need-another-sample: 1 | manifest-valid: True
+
+[6] 落位结果、成套交接单与保管人库房清单
+
+[7] 基线可签：CLI 预占->逐项确权->签收（eager path）
+
+$ /usr/bin/python3 /workspace/fire_cabinet.py submit --case /workspace/out/fire_demo/cases/baseline_case.json --store-dir /workspace/out/fire_demo/vault_baseline --strategy eager_reservation --sign-seed-hex 2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a --receipt-out /workspace/out/fire_demo/vault_baseline/baseline_receipt.json
+签收完成 / signing receipt RCV-0ed7c2c2f381 (new confirmed)
+  sample_a     -> W-01 (BOX_W/ZONE_W)
+  sample_b     -> E-01 (BOX_E/ZONE_E)
+RESULT_JSON {"assignments": [{"box_id": "BOX_W", "piece_id": "sample_a", "slot_id": "W-01", "zone_id": "ZONE_W"}, {"box_id": "BOX_E", "piece_id": "sample_b", "slot_id": "E-01", "zone_id": "ZONE_E"}], "ok": true, "receipt_id": "RCV-0ed7c2c2f381", "replayed_existing_receipt": false, "signature_valid": true, "store_dir": "/workspace/out/fire_demo/vault_baseline", "strategy": "eager_reservation", "work_order_id": "WO-FIRE-BASE-001"}
+baseline assignment: {'sample_a': ('W-01', 'BOX_W', 'ZONE_W'), 'sample_b': ('E-01', 'BOX_E', 'ZONE_E')}
+结论：样件甲与乙册系西备份 OLD-YI-W 同关在西防火盒 BOX_W（W-01 对 W-OLD）；样件乙与乙册系东备份 OLD-YI-E 同关在东防火盒 BOX_E（E-01 对 E-OLD）。两片同属 SER-HUA-C0-BACKUP，按规则分处西/东不同火隔区，不互为同格。
+
+[8] 库管回读签收确认，再重发同一工单（只验旧单，不移件）
+
+$ /usr/bin/python3 /workspace/fire_cabinet.py readback --store-dir /workspace/out/fire_demo/vault_baseline --work-order WO-FIRE-BASE-001
+{
+  "assignments": [
+    {
+      "box_id": "BOX_W",
+      "box_name": "西防火盒",
+      "dimensions_mm": [
+        144.0,
+        128.0
+      ],
+      "lining_id": "LIN-STANDARD",
+      "piece_id": "sample_a",
+      "protected_item_id": "PI-HUA-C0-E0",
+      "repair_labels": [],
+      "series_id": "SER-HUA-C0-BACKUP",
+      "slot_fingerprint": "1dc3c0536b9dcd926b9bd973809e3b3596794d91f6e63715e69a551cb6c27772",
+      "slot_id": "W-01",
+      "zone_id": "ZONE_W",
+      "zone_name": "西火隔区"
+    },
+    {
+      "box_id": "BOX_E",
+      "box_name": "东防火盒",
+      "dimensions_mm": [
+        144.0,
+        128.0
+      ],
+      "lining_id": "LIN-DAMP",
+      "piece_id": "sample_b",
+      "protected_item_id": "PI-HUA-C0-E1",
+      "repair_labels": [
+        "damp_repair"
+      ],
+      "series_id": "SER-HUA-C0-BACKUP",
+      "slot_fingerprint": "eed53509b67c5c2c7f69f344296c8cdbb9166bf6fbdc44e920314765a015c4f6",
+      "slot_id": "E-01",
+      "zone_id": "ZONE_E",
+      "zone_name": "东火隔区"
+    }
+  ],
+  "confirmed_at": "2026-12-01T18:30:12+00:00",
+  "format": "fire-vault-signing-receipt-v1",
+  "idempotency_key": "WO-FIRE-BASE-001:42d8885e27939c2c",
+  "inventory_version": 11,
+  "operator": "保管人·周慎",
+  "plan_id": "PLAN-445bc8e7f7f0",
+  "receipt_id": "RCV-0ed7c2c2f381",
+  "receipt_sha256": "5a4df791a223bd8e7a98df01d26d1f04e09d51ae8b364080291cf6e622355886",
+  "request_sha256": "42d8885e27939c2cc5e0380a97585928c16813d5cb33b67d60390c4205b07e44",
+  "signature_hex": "8f97bfc8528a6a7c9e51ea7b0b6ae452077178822b3f8f26235207ec6a5b31990d22861b921b14f9e666d8417ece8de7c39cb560d5210036e6b87ee65cebcb0e",
+  "signer_public_key": "197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61",
+  "state_version_after": 2,
+  "status": "confirmed",
+  "strategy": "eager_reservation",
+  "work_order_id": "WO-FIRE-BASE-001"
+}
+READBACK work_order=WO-FIRE-BASE-001 receipt=RCV-0ed7c2c2f381 hash/signature_valid=True
+
+$ /usr/bin/python3 /workspace/fire_cabinet.py submit --case /workspace/out/fire_demo/cases/baseline_case.json --store-dir /workspace/out/fire_demo/vault_baseline --strategy eager_reservation --sign-seed-hex 2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a --receipt-out /workspace/out/fire_demo/vault_baseline/baseline_receipt.json
+签收完成 / signing receipt RCV-0ed7c2c2f381 (old receipt replayed)
+  sample_a     -> W-01 (BOX_W/ZONE_W)
+  sample_b     -> E-01 (BOX_E/ZONE_E)
+RESULT_JSON {"assignments": [{"box_id": "BOX_W", "piece_id": "sample_a", "slot_id": "W-01", "zone_id": "ZONE_W"}, {"box_id": "BOX_E", "piece_id": "sample_b", "slot_id": "E-01", "zone_id": "ZONE_E"}], "ok": true, "receipt_id": "RCV-0ed7c2c2f381", "replayed_existing_receipt": true, "signature_valid": true, "store_dir": "/workspace/out/fire_demo/vault_baseline", "strategy": "eager_reservation", "work_order_id": "WO-FIRE-BASE-001"}
+resend result: {'assignments': [{'box_id': 'BOX_W', 'piece_id': 'sample_a', 'slot_id': 'W-01', 'zone_id': 'ZONE_W'}, {'box_id': 'BOX_E', 'piece_id': 'sample_b', 'slot_id': 'E-01', 'zone_id': 'ZONE_E'}], 'ok': True, 'receipt_id': 'RCV-0ed7c2c2f381', 'replayed_existing_receipt': True, 'signature_valid': True, 'store_dir': '/workspace/out/fire_demo/vault_baseline', 'strategy': 'eager_reservation', 'work_order_id': 'WO-FIRE-BASE-001'}
+
+$ /usr/bin/python3 /workspace/fire_cabinet.py recover --store-dir /workspace/out/fire_demo/vault_baseline --inventory /workspace/out/fire_demo/inventory_baseline.json --out /workspace/out/fire_demo/recovered_baseline.json
+从签收单恢复 / recovered 1 receipts -> /workspace/out/fire_demo/recovered_baseline.json
+signature valid: [True]
+occupancy: {"E-01": {"item_id": "sample_b", "protected_item_id": "PI-HUA-C0-E1", "receipt_id": "RCV-0ed7c2c2f381", "series_id": "SER-HUA-C0-BACKUP", "slot_id": "E-01", "source": "confirmed_receipt", "work_order_id": "WO-FIRE-BASE-001"}, "E-OLD": {"item_id": "OLD-YI-PIECE-E", "occupant": "OLD-YI-E", "receipt_id": "RCV-OLD-YI-E", "slot_id": "E-OLD", "source": "warehouse_inventory", "work_order_id": "WO-OLD-YI-E"}, "W-01": {"item_id": "sample_a", "protected_item_id": "PI-HUA-C0-E0", "receipt_id": "RCV-0ed7c2c2f381", "series_id": "SER-HUA-C0-BACKUP", "slot_id": "W-01", "source": "confirmed_receipt", "work_order_id": "WO-FIRE-BASE-001"}, "W-OLD": {"item_id": "OLD-YI-PIECE-W", "occupant": "OLD-YI-W", "receipt_id": "RCV-OLD-YI-W", "slot_id": "W-OLD", "source": "warehouse_inventory", "work_order_id": "WO-OLD-YI-W"}}
+
+[9] 冲突一：新版第二件只能用西盒配套衬层，第一件本案也只许西盒
+diagnostics codes: ['no_unique_slot_assignment', 'same_series_zone_separation_impossible']
+series conflict: {"series_id": "SER-HUA-C0-BACKUP", "pieces": ["sample_a", "sample_b_recut"], "allowed_zones": {"sample_a": ["ZONE_W"], "sample_b_recut": ["ZONE_W"]}, "rule": "same backup album series must occupy different fire-separated zones"}
+
+[10] 冲突二：仍用原验件，只关闭东盒
+east-closed codes: ['no_unique_slot_assignment', 'same_series_zone_separation_impossible']
+
+[11] 核验台三类截留：缺片 / 来源不明 / 备份声明冲突
+
+[12] 并发/事务演示：两个不冲突申请、同一格同时被需要、败者重算
+APP-NC-1 -> [{'piece_id': 'nc1_a', 'slot': 'W-01', 'zone': 'ZONE_W'}, {'piece_id': 'nc1_b', 'slot': 'E-01', 'zone': 'ZONE_E'}]
+APP-NC-2 -> [{'piece_id': 'nc2_a', 'slot': 'W-02', 'zone': 'ZONE_W'}, {'piece_id': 'nc2_b', 'slot': 'E-02', 'zone': 'ZONE_E'}]
+RACE-C and RACE-D both plan W-03; starting barrier race
+race outcome: {"D": {"won": true, "receipt_id": "RCV-1afadd8bec33", "slot": "W-03", "replayed": false}, "C": {"won": false, "error": "ReconcileConflict", "conflicts": [{"slot_id": "W-03", "problem": "occupied by RCV-1afadd8bec33/RACE-D"}]}}
+loser C recomputed -> W-04
+eager APP-EAGER-3 -> [{'piece_id': 'eager_a', 'slot': 'W-05', 'box': 'BOX_W', 'zone': 'ZONE_W', 'lining': 'LIN-STANDARD'}, {'piece_id': 'eager_b', 'slot': 'E-03', 'box': 'BOX_E', 'zone': 'ZONE_E', 'lining': 'LIN-DAMP'}]

@@ -1,0 +1,14 @@
+{
+  "format": "platedoc-swap-sheet-v1",
+  "note": "fire-cabinet demo bare pieces; provenance outside PNG",
+  "pieces": [
+    {
+      "id": "sample_a",
+      "png": "sample_a.png"
+    },
+    {
+      "id": "sample_b_recut",
+      "png": "sample_b_recut.png"
+    }
+  ]
+}

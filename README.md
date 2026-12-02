@@ -1,15 +1,17 @@
 # PlateDoc — 画册来源凭单的发行制样与证据复核
 
 A self-contained, dependency-free toolkit for a fictional teaching-plate studio
-(教学纹样发行社). It provides **two local entry points** matching the brief:
+(教学纹样发行社). It provides local entry points matching the brief:
 
 | Entry point | Role | File |
 |---|---|---|
 | **发行制样** (issuance / sample production) | publisher issues signed editions and prints plates | `issued.py` |
 | **证据复核** (evidence review) | commissioned inspector attributes loose pieces / reprints | `verify.py` |
+| **消防隔柜** (fire cabinet) | handover/placement gate, zone/lining allocation, reservations and signed receipts | `fire_cabinet.py` |
 
 An additional helper, `framer.py`, plays the **装帧师** (framer) who cuts pieces
 with an ordinary image tool and assembles a *swap sheet* (换页清单).
+`fire_demo.py` runs the cabinet story end to end.
 
 Everything is pure Python 3 standard library (a hand-written PNG codec and a
 hand-written Ed25519). No numpy/Pillow/OpenCV needed. Outputs are plain
@@ -32,6 +34,10 @@ python3 verify.py --issuance out/issuance \
 
 # full end-to-end demo (issuance → framer → review → adversarial → reissue)
 python3 run_scenario.py
+
+# fire-separated cabinet layer (gate → allocation → reservation/receipt → recovery)
+python3 fire_demo.py
+python3 test_fire_vault.py
 
 # self-checking test suite
 python3 test_platedoc.py
@@ -131,6 +137,125 @@ and mark scheme are unchanged; the new print holds only the new fixed values
 python3 issued.py --out out/reissue --spec spec_reissue.json --editions 0,1,2,3
 ```
 
+## Fire-separated cabinet layer (消防隔柜 / 备份分柜)
+
+The verification room now has a cabinet workflow on top of the unchanged
+`verify.py` entry point.  Image attribution still comes only from the signed
+manifest and actual-cut verification; the new layer never guesses an edition.
+
+`platedoc/firevault.py` is the dependency-free allocation/transaction engine;
+`fire_cabinet.py` is its command entry point; `fire_demo.py` builds real
+PlateDoc pieces, runs the ordinary verifier, and demonstrates the complete
+cabinet case.
+
+### Evidence-to-cabinet gate
+
+A work order combines four records:
+
+| Record | Role |
+|---|---|
+| `review_report.json` from `verify.py` | exact signed `(comp, edition)` attribution, located range, received size, file hash |
+| `library-set-handover.json` | which pieces form one indivisible protected item and which backup album series they belong to; declared source must match verification |
+| `placement_*.json` | signed placed-verification result: physical dimensions, damp/repair labels, required matching lining, any case/Source box permission |
+| `inventory_*.json` | custodian's inspected zones/boxes, free slots, capacities, linings and existing occupants |
+
+The gate accepts a piece only when the file hash still matches the verification
+object, the manifest signature is valid, the ordinary verdict is exactly
+`attributed`, the signed placement exists and binds the same object, and the
+handover source/series declaration agrees.  Otherwise the piece stays on the
+verification bench with one of the machine-readable codes:
+
+* `missing_piece` — a listed/handover piece or file is absent;
+* `source_unresolved` — no CRC-valid exact edition source (including
+  `undecidable` / ambiguous pieces);
+* `backup_declaration_conflict` — verified source disagrees with the required
+  complete-set/backup declaration;
+* plus integrity guards for stale verification, placement mismatch and bad
+  signatures.
+
+### Allocation rules
+
+The solver is a small MRV backtrack over unique slots and enforces:
+
+1. one piece occupies exactly one slot; slot capacity and current occupancy are
+   checked;
+2. inspected/open boxes in available zones only;
+3. a repair-label piece must use a box whose lining contains the placement's
+   required lining (for example `LIN-W-DAMP` only in `BOX_W`);
+4. work-order/source allow-lists are intersected with placement and handover
+   constraints;
+5. all pieces in one mutually-backing album series must use pairwise distinct
+   fire-separated zones.
+
+It returns the first complete deterministic plan or actionable diagnostics such
+as `same_series_zone_separation_impossible` and
+`no_unique_slot_assignment`.
+
+### Two recoverable transaction paths
+
+* **Eager reservation (`eager_reservation`)**: `reserve` briefly holds the
+  proposed slots, the item-by-item gate/rights check is completed, then
+  `confirm` converts the reservation into a signed receipt.  A failed or
+  released reservation removes the tentative hold and does not affect the next
+  case.  The CLI also exposes separate `reserve` / `confirm` / `release`
+  commands; active reservations are restored from `vault_state.json`, while
+  confirmed occupancy is rebuilt from receipts.
+* **Isolated snapshot (`isolated_snapshot`)**: `plan` computes a scheme from a
+  warehouse version without holding cells.  `submit` reconciles every requested
+  slot once at commit against current occupancy, active reservations and the
+  slot configuration fingerprint.  A changed/popular cell raises
+  `ReconcileConflict`; the caller recomputes from the latest state.
+
+Every confirmed work order is appended as one compact JSON object per line to
+`signing_receipts.jsonl`.  Receipts include the plan assignment, request hash,
+state version and an optional Ed25519 signature.  `fire_cabinet.py recover`
+replays those receipts over the inventory to reconstruct occupancy.  Resending
+the same work order with the same request hash performs readback/idempotent
+replay of the old receipt only; it creates no second receipt and moves no piece.
+
+### Run the cabinet demonstration
+
+```bash
+python3 fire_demo.py
+python3 test_fire_vault.py
+
+# Individual CLI steps against the generated demo case:
+python3 fire_cabinet.py evaluate \
+  --case out/fire_demo/cases/baseline_case.json
+python3 fire_cabinet.py plan \
+  --case out/fire_demo/cases/baseline_case.json \
+  --out /tmp/baseline_plan.json
+python3 fire_cabinet.py submit \
+  --case out/fire_demo/cases/baseline_case.json \
+  --store-dir out/fire_demo/vault_baseline \
+  --strategy eager_reservation
+python3 fire_cabinet.py readback \
+  --store-dir out/fire_demo/vault_baseline \
+  --work-order WO-FIRE-BASE-001
+python3 fire_cabinet.py recover \
+  --store-dir out/fire_demo/vault_baseline \
+  --inventory out/fire_demo/inventory_baseline.json \
+  --out out/fire_demo/recovered_baseline.json
+```
+
+`fire_demo.py` writes `out/fire_demo/fire_report.json` and
+`FIRE_DEMO_TRANSCRIPT.txt`.  Its deterministic assertions cover the brief's
+cases:
+
+* two real, ordinarily verified `c0-e0` / `c0-e1` pieces in one backup series
+  are signed into `W-01` (West) and `E-01` (East); each shares its box with
+  the custodian's already-inspected 乙册系 West/East backups;
+* when the recut second piece requires the West-only matched damp lining and
+  the first piece is case-permitted to West only, the same-series separation
+  rule makes the batch infeasible even though the piece names differ;
+* keeping the original verified pieces but closing East is likewise rejected;
+* readback plus an identical resend replays one receipt and leaves one receipt
+  for the work order;
+* two non-conflicting applications commit (`W-01/E-01`, `W-02/E-02`); two
+  plans racing for `W-03` have one winner and the loser reconciles and retries
+  `W-04`; an eager pair uses `W-05/E-03`; all five concurrency receipts
+  recover the same occupancy.
+
 ## Framing assumptions / limits
 
 * Transform tolerance: rotations {0,90,180,270}°, integer zoom {1×,2×,3×},
@@ -160,7 +285,11 @@ platedoc/
 issued.py        ← 发行制样 entry point
 verify.py        ← 证据复核 entry point
 framer.py          装帧师 helper (cuts pieces + swap sheet)
+fire_cabinet.py    ← 消防隔柜 gate / plan / reserve / receipt / recover entry
+fire_demo.py       full fire-cabinet scenario + concurrency/reissue demo
+test_fire_vault.py fire-cabinet solver/transaction/recovery tests
 run_scenario.py    full demonstrator
 test_platedoc.py   test suite (24 checks)
 spec_default.json / spec_reissue.json   publication specs
+platedoc/firevault.py  cabinet constraints, gate, ledger, receipts, recovery
 ```

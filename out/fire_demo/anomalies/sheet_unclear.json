@@ -1,0 +1,10 @@
+{
+  "format": "platedoc-swap-sheet-v1",
+  "note": "fire-cabinet demo bare pieces; provenance outside PNG",
+  "pieces": [
+    {
+      "id": "unclear_piece",
+      "png": "unclear_protected.png"
+    }
+  ]
+}

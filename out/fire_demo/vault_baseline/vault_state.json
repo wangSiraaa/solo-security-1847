@@ -1,0 +1,46 @@
+{
+  "events": [],
+  "format": "fire-vault-state-v1",
+  "occupancy": {
+    "E-01": {
+      "item_id": "sample_b",
+      "protected_item_id": "PI-HUA-C0-E1",
+      "receipt_id": "RCV-0ed7c2c2f381",
+      "series_id": "SER-HUA-C0-BACKUP",
+      "slot_id": "E-01",
+      "source": "confirmed_receipt",
+      "work_order_id": "WO-FIRE-BASE-001"
+    },
+    "E-OLD": {
+      "item_id": "OLD-YI-PIECE-E",
+      "occupant": "OLD-YI-E",
+      "receipt_id": "RCV-OLD-YI-E",
+      "slot_id": "E-OLD",
+      "source": "warehouse_inventory",
+      "work_order_id": "WO-OLD-YI-E"
+    },
+    "W-01": {
+      "item_id": "sample_a",
+      "protected_item_id": "PI-HUA-C0-E0",
+      "receipt_id": "RCV-0ed7c2c2f381",
+      "series_id": "SER-HUA-C0-BACKUP",
+      "slot_id": "W-01",
+      "source": "confirmed_receipt",
+      "work_order_id": "WO-FIRE-BASE-001"
+    },
+    "W-OLD": {
+      "item_id": "OLD-YI-PIECE-W",
+      "occupant": "OLD-YI-W",
+      "receipt_id": "RCV-OLD-YI-W",
+      "slot_id": "W-OLD",
+      "source": "warehouse_inventory",
+      "work_order_id": "WO-OLD-YI-W"
+    }
+  },
+  "receipt_count": 1,
+  "reservations": {},
+  "state_version": 2,
+  "work_orders": [
+    "WO-FIRE-BASE-001"
+  ]
+}

@@ -1,0 +1,559 @@
+{
+  "baseline": {
+    "answer": "样件甲与乙册系西备份 OLD-YI-W 同关在西防火盒 BOX_W（W-01 对 W-OLD）；样件乙与乙册系东备份 OLD-YI-E 同关在东防火盒 BOX_E（E-01 对 E-OLD）。两片同属 SER-HUA-C0-BACKUP，按规则分处西/东不同火隔区，不互为同格。",
+    "assignments": [
+      {
+        "box_id": "BOX_W",
+        "box_name": "西防火盒",
+        "dimensions_mm": [
+          144.0,
+          128.0
+        ],
+        "lining_id": "LIN-STANDARD",
+        "piece_id": "sample_a",
+        "protected_item_id": "PI-HUA-C0-E0",
+        "repair_labels": [],
+        "series_id": "SER-HUA-C0-BACKUP",
+        "slot_fingerprint": "1dc3c0536b9dcd926b9bd973809e3b3596794d91f6e63715e69a551cb6c27772",
+        "slot_id": "W-01",
+        "zone_id": "ZONE_W",
+        "zone_name": "西火隔区"
+      },
+      {
+        "box_id": "BOX_E",
+        "box_name": "东防火盒",
+        "dimensions_mm": [
+          144.0,
+          128.0
+        ],
+        "lining_id": "LIN-DAMP",
+        "piece_id": "sample_b",
+        "protected_item_id": "PI-HUA-C0-E1",
+        "repair_labels": [
+          "damp_repair"
+        ],
+        "series_id": "SER-HUA-C0-BACKUP",
+        "slot_fingerprint": "eed53509b67c5c2c7f69f344296c8cdbb9166bf6fbdc44e920314765a015c4f6",
+        "slot_id": "E-01",
+        "zone_id": "ZONE_E",
+        "zone_name": "东火隔区"
+      }
+    ],
+    "co_location_with_existing_backups": [
+      {
+        "assigned_slot": "W-01",
+        "box_id": "BOX_W",
+        "piece_id": "sample_a",
+        "same_box_existing_backups": [
+          {
+            "item_id": "OLD-YI-PIECE-W",
+            "label": "库藏方乙册系·西盒既有备份",
+            "occupant": "OLD-YI-W",
+            "slot_id": "W-OLD"
+          }
+        ],
+        "zone_id": "ZONE_W"
+      },
+      {
+        "assigned_slot": "E-01",
+        "box_id": "BOX_E",
+        "piece_id": "sample_b",
+        "same_box_existing_backups": [
+          {
+            "item_id": "OLD-YI-PIECE-E",
+            "label": "库藏方乙册系·东盒既有备份",
+            "occupant": "OLD-YI-E",
+            "slot_id": "E-OLD"
+          }
+        ],
+        "zone_id": "ZONE_E"
+      }
+    ],
+    "receipt_id": "RCV-0ed7c2c2f381",
+    "strategy": "eager_reservation"
+  },
+  "baseline_review": {
+    "sample_a": {
+      "edition": 0,
+      "range": [
+        448,
+        592,
+        736,
+        848
+      ],
+      "verdict": "attributed"
+    },
+    "sample_b": {
+      "edition": 1,
+      "range": [
+        480,
+        592,
+        768,
+        848
+      ],
+      "verdict": "attributed"
+    }
+  },
+  "checks": {
+    "all_demo_assertions_passed": true,
+    "both_transaction_paths_recoverable": true,
+    "east_closed_rejected": true,
+    "lining_conflict_rejected": true,
+    "same_slot_race_one_winner_recompute": true,
+    "three_hold_categories": true,
+    "two_nonconflicting_apps": true
+  },
+  "concurrency": {
+    "eager_application": {
+      "assignments": [
+        {
+          "box": "BOX_W",
+          "lining": "LIN-STANDARD",
+          "piece_id": "eager_a",
+          "slot": "W-05",
+          "zone": "ZONE_W"
+        },
+        {
+          "box": "BOX_E",
+          "lining": "LIN-DAMP",
+          "piece_id": "eager_b",
+          "slot": "E-03",
+          "zone": "ZONE_E"
+        }
+      ],
+      "plan_id": "PLAN-7947ceaaa7f5",
+      "receipt_id": "RCV-3878fed5b00d"
+    },
+    "loser_recompute": {
+      "loser": "C",
+      "new_slot": "W-04",
+      "original_slot": "W-03",
+      "receipt_id": "RCV-f4cd705a6b70",
+      "retry_plan": "PLAN-7d9d5fe475f9"
+    },
+    "nonconflicting_app_1": {
+      "assignments": [
+        {
+          "piece_id": "nc1_a",
+          "slot": "W-01",
+          "zone": "ZONE_W"
+        },
+        {
+          "piece_id": "nc1_b",
+          "slot": "E-01",
+          "zone": "ZONE_E"
+        }
+      ],
+      "receipt_id": "RCV-37d879c6e112",
+      "replayed": false
+    },
+    "nonconflicting_app_2": {
+      "assignments": [
+        {
+          "piece_id": "nc2_a",
+          "slot": "W-02",
+          "zone": "ZONE_W"
+        },
+        {
+          "piece_id": "nc2_b",
+          "slot": "E-02",
+          "zone": "ZONE_E"
+        }
+      ],
+      "receipt_id": "RCV-335af85263bc",
+      "replayed": false
+    },
+    "race_outcome": {
+      "C": {
+        "conflicts": [
+          {
+            "problem": "occupied by RCV-1afadd8bec33/RACE-D",
+            "slot_id": "W-03"
+          }
+        ],
+        "error": "ReconcileConflict",
+        "won": false
+      },
+      "D": {
+        "receipt_id": "RCV-1afadd8bec33",
+        "replayed": false,
+        "slot": "W-03",
+        "won": true
+      }
+    },
+    "recovery_from_receipts": {
+      "all_receipt_signatures_valid": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "occupied_slots": [
+        "E-01",
+        "E-02",
+        "E-03",
+        "E-OLD",
+        "W-01",
+        "W-02",
+        "W-03",
+        "W-04",
+        "W-05",
+        "W-OLD"
+      ],
+      "receipts": 5,
+      "recovered_match": true
+    },
+    "same_slot_demand": {
+      "plan_c": "PLAN-29b96476036f",
+      "plan_d": "PLAN-e3567a6f77d5",
+      "slot": "W-03"
+    }
+  },
+  "conflict_review": {
+    "sample_a": "attributed",
+    "sample_b_recut": "attributed"
+  },
+  "date": "2026-12-01",
+  "east_closed": {
+    "diagnostics": {
+      "item_diagnostics": [
+        {
+          "candidate_count": 1,
+          "candidate_slots": [
+            "W-01"
+          ],
+          "exclusion_notes": [],
+          "piece_id": "sample_a",
+          "series_id": "SER-HUA-C0-BACKUP"
+        },
+        {
+          "candidate_count": 1,
+          "candidate_slots": [
+            "W-01"
+          ],
+          "exclusion_notes": [],
+          "piece_id": "sample_b",
+          "series_id": "SER-HUA-C0-BACKUP"
+        }
+      ],
+      "message": "same-series backups cannot be separated into different fire zones under the lining/permission restrictions",
+      "reason_codes": [
+        "no_unique_slot_assignment",
+        "same_series_zone_separation_impossible"
+      ],
+      "series_conflicts": [
+        {
+          "allowed_zones": {
+            "sample_a": [
+              "ZONE_W"
+            ],
+            "sample_b": [
+              "ZONE_W"
+            ]
+          },
+          "pieces": [
+            "sample_a",
+            "sample_b"
+          ],
+          "rule": "same backup album series must occupy different fire-separated zones",
+          "series_id": "SER-HUA-C0-BACKUP"
+        }
+      ]
+    },
+    "gate": {
+      "accepted": [
+        {
+          "allowed_box_ids": null,
+          "allowed_zone_ids": null,
+          "backup_role": "primary",
+          "constraint_reasons": {
+            "case": null,
+            "handover": "same_series_different_fire_zones",
+            "placement": "无受潮修补标签"
+          },
+          "dimensions_mm": [
+            144.0,
+            128.0
+          ],
+          "indivisible_protected_item": true,
+          "name": "样件甲·c0-e0 签版正本",
+          "piece_id": "sample_a",
+          "placement_at": "2026-12-01T09:10:00+08:00",
+          "protected_item_id": "PI-HUA-C0-E0",
+          "protected_item_title": "《教学纹样》c0 册系 e0 签版正本（样件甲）",
+          "repair_labels": [],
+          "required_lining_ids": [
+            "LIN-STANDARD"
+          ],
+          "series_id": "SER-HUA-C0-BACKUP",
+          "series_name": "同构图 c0 互为备份册系（e0/e1）",
+          "verified_source": {
+            "comp": 0,
+            "edition": 0,
+            "issuance": null,
+            "manifest_signature_valid": true,
+            "original_range": [
+              448,
+              592,
+              736,
+              848
+            ],
+            "received_size": [
+              512,
+              576
+            ],
+            "source_sha256": "644cae12f962c09c80b4aee757a1de3eb99323fe237200c95d948057545c7c15"
+          }
+        },
+        {
+          "allowed_box_ids": null,
+          "allowed_zone_ids": null,
+          "backup_role": "backup",
+          "constraint_reasons": {
+            "case": null,
+            "handover": "same_series_different_fire_zones",
+            "placement": "落位结果记录受潮修补标签，配普通通用防潮衬层 LIN-DAMP；东西盒均有"
+          },
+          "dimensions_mm": [
+            144.0,
+            128.0
+          ],
+          "indivisible_protected_item": true,
+          "name": "样件乙·c0-e1 实裁互备本",
+          "piece_id": "sample_b",
+          "placement_at": "2026-12-01T09:10:00+08:00",
+          "protected_item_id": "PI-HUA-C0-E1",
+          "protected_item_title": "《教学纹样》c0 册系 e1 实裁互备本（样件乙）",
+          "repair_labels": [
+            "damp_repair"
+          ],
+          "required_lining_ids": [
+            "LIN-DAMP"
+          ],
+          "series_id": "SER-HUA-C0-BACKUP",
+          "series_name": "同构图 c0 互为备份册系（e0/e1）",
+          "verified_source": {
+            "comp": 0,
+            "edition": 1,
+            "issuance": null,
+            "manifest_signature_valid": true,
+            "original_range": [
+              480,
+              592,
+              768,
+              848
+            ],
+            "received_size": [
+              288,
+              256
+            ],
+            "source_sha256": "7b4fd4ce75bfd7444cbedf03541fa88461445e50928d0dc5ae8d06a7a55496d1"
+          }
+        }
+      ],
+      "evaluated_at": "2026-12-01T09:15:00+08:00",
+      "format": "fire-vault-gate-v1",
+      "held": [],
+      "placement_signature_valid": true,
+      "request_sha256": "035b8cb72278fdae2f6ea0616a21ae1ea16aa1ef67d751edfcdd1798109d51ce",
+      "status": "ready",
+      "work_order_id": "WO-FIRE-EAST-CLOSED"
+    },
+    "status": "no_feasible_plan"
+  },
+  "lining_conflict": {
+    "diagnostics": {
+      "item_diagnostics": [
+        {
+          "candidate_count": 1,
+          "candidate_slots": [
+            "W-01"
+          ],
+          "exclusion_notes": [],
+          "piece_id": "sample_a",
+          "series_id": "SER-HUA-C0-BACKUP"
+        },
+        {
+          "candidate_count": 1,
+          "candidate_slots": [
+            "W-01"
+          ],
+          "exclusion_notes": [],
+          "piece_id": "sample_b_recut",
+          "series_id": "SER-HUA-C0-BACKUP"
+        }
+      ],
+      "message": "same-series backups cannot be separated into different fire zones under the lining/permission restrictions",
+      "reason_codes": [
+        "no_unique_slot_assignment",
+        "same_series_zone_separation_impossible"
+      ],
+      "series_conflicts": [
+        {
+          "allowed_zones": {
+            "sample_a": [
+              "ZONE_W"
+            ],
+            "sample_b_recut": [
+              "ZONE_W"
+            ]
+          },
+          "pieces": [
+            "sample_a",
+            "sample_b_recut"
+          ],
+          "rule": "same backup album series must occupy different fire-separated zones",
+          "series_id": "SER-HUA-C0-BACKUP"
+        }
+      ]
+    },
+    "gate": {
+      "accepted": [
+        {
+          "allowed_box_ids": [
+            "BOX_W"
+          ],
+          "allowed_zone_ids": null,
+          "backup_role": "primary",
+          "constraint_reasons": {
+            "case": null,
+            "handover": "same_series_different_fire_zones",
+            "placement": "本案现场确权许可：第一件因该案只能使用西盒"
+          },
+          "dimensions_mm": [
+            144.0,
+            128.0
+          ],
+          "indivisible_protected_item": true,
+          "name": "样件甲（本案许可件）",
+          "piece_id": "sample_a",
+          "placement_at": "2026-12-01T09:10:00+08:00",
+          "protected_item_id": "PI-HUA-C0-E0",
+          "protected_item_title": "《教学纹样》c0 册系 e0 签版正本（样件甲）",
+          "repair_labels": [],
+          "required_lining_ids": [
+            "LIN-STANDARD"
+          ],
+          "series_id": "SER-HUA-C0-BACKUP",
+          "series_name": "同构图 c0 互为备份册系（e0/e1）",
+          "verified_source": {
+            "comp": 0,
+            "edition": 0,
+            "issuance": null,
+            "manifest_signature_valid": true,
+            "original_range": [
+              448,
+              592,
+              736,
+              848
+            ],
+            "received_size": [
+              512,
+              576
+            ],
+            "source_sha256": "644cae12f962c09c80b4aee757a1de3eb99323fe237200c95d948057545c7c15"
+          }
+        },
+        {
+          "allowed_box_ids": null,
+          "allowed_zone_ids": null,
+          "backup_role": "backup",
+          "constraint_reasons": {
+            "case": null,
+            "handover": "same_series_different_fire_zones",
+            "placement": "新版重裁验源的受潮修补标签只能配西盒配套衬层 LIN-W-DAMP；东盒仅有 LIN-E-DAMP"
+          },
+          "dimensions_mm": [
+            144.0,
+            128.0
+          ],
+          "indivisible_protected_item": true,
+          "name": "样件乙·新版重裁件",
+          "piece_id": "sample_b_recut",
+          "placement_at": "2026-12-01T09:10:00+08:00",
+          "protected_item_id": "PI-HUA-C0-E1-RECUT",
+          "protected_item_title": "《教学纹样》c0 册系 e1 实裁互备本（样件乙）",
+          "repair_labels": [
+            "damp_repair"
+          ],
+          "required_lining_ids": [
+            "LIN-W-DAMP"
+          ],
+          "series_id": "SER-HUA-C0-BACKUP",
+          "series_name": "同构图 c0 互为备份册系（e0/e1）",
+          "verified_source": {
+            "comp": 0,
+            "edition": 1,
+            "issuance": null,
+            "manifest_signature_valid": true,
+            "original_range": [
+              480,
+              592,
+              768,
+              848
+            ],
+            "received_size": [
+              512,
+              576
+            ],
+            "source_sha256": "8ad5195e7227ae658789df83c174ea9e0cdba353c66b1afc21bc272cb63b9daa"
+          }
+        }
+      ],
+      "evaluated_at": "2026-12-01T09:15:00+08:00",
+      "format": "fire-vault-gate-v1",
+      "held": [],
+      "placement_signature_valid": true,
+      "request_sha256": "c6b8413cbff9d49822d4db22a4e844f6f07cd06a48dcaa7ae66b4b9e209112fd",
+      "status": "ready",
+      "work_order_id": "WO-FIRE-CONFLICT-LINING"
+    },
+    "status": "no_feasible_plan"
+  },
+  "reissue_same_work_order": {
+    "readback_signature_valid": true,
+    "receipt_count_for_work_order": 1,
+    "recovered_slots": {
+      "E-01": "WO-FIRE-BASE-001",
+      "W-01": "WO-FIRE-BASE-001"
+    },
+    "resend_replayed": true
+  },
+  "scenario": "fire_cabinet_demo",
+  "verification_bench_holds": {
+    "declaration_conflict": [
+      {
+        "declared_source": {
+          "comp": 1,
+          "edition": 0,
+          "issuance": "out/fire_demo/issuance"
+        },
+        "piece_id": "sample_a",
+        "reason": "验源与所需备份/成套声明冲突: comp handover=1 verified=0",
+        "reason_code": "backup_declaration_conflict",
+        "series_id": "SER-HUA-C0-BACKUP",
+        "verified_source": {
+          "comp": 0,
+          "edition": 0
+        }
+      }
+    ],
+    "missing_piece": [
+      {
+        "piece_id": "missing_piece",
+        "reason": "工单列明的片件缺失，无法交柜",
+        "reason_code": "missing_piece"
+      }
+    ],
+    "unclear_source": [
+      {
+        "needs_another_sample": true,
+        "piece_id": "unclear_piece",
+        "reason": "验版结论为 undecidable；看不出确切版次来源，不得猜版",
+        "reason_code": "source_unresolved",
+        "verdict": "undecidable"
+      }
+    ]
+  }
+}

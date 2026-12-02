@@ -1,0 +1,75 @@
+{
+  "findings": [
+    {
+      "allowed_box_ids": [
+        "BOX_W"
+      ],
+      "dimensions_mm": [
+        144.0,
+        128.0
+      ],
+      "lining_basis": "本案现场确权许可：第一件因该案只能使用西盒",
+      "object_sha256": "644cae12f962c09c80b4aee757a1de3eb99323fe237200c95d948057545c7c15",
+      "original_range": [
+        448,
+        592,
+        736,
+        848
+      ],
+      "piece_id": "sample_a",
+      "placed_at": "2026-12-01T09:10:00+08:00",
+      "placed_by": "原版印样验证室·落位验版员",
+      "px_per_mm": 2,
+      "received_size": [
+        512,
+        576
+      ],
+      "repair_labels": [],
+      "required_lining_id": "LIN-STANDARD",
+      "source": {
+        "comp": 0,
+        "edition": 0,
+        "issuance": null
+      },
+      "title": "样件甲（本案许可件）"
+    },
+    {
+      "allowed_box_ids": null,
+      "dimensions_mm": [
+        144.0,
+        128.0
+      ],
+      "lining_basis": "新版重裁验源的受潮修补标签只能配西盒配套衬层 LIN-W-DAMP；东盒仅有 LIN-E-DAMP",
+      "object_sha256": "8ad5195e7227ae658789df83c174ea9e0cdba353c66b1afc21bc272cb63b9daa",
+      "original_range": [
+        480,
+        592,
+        768,
+        848
+      ],
+      "piece_id": "sample_b_recut",
+      "placed_at": "2026-12-01T09:10:00+08:00",
+      "placed_by": "原版印样验证室·落位验版员",
+      "px_per_mm": 2,
+      "received_size": [
+        512,
+        576
+      ],
+      "repair_labels": [
+        "damp_repair"
+      ],
+      "required_lining_id": "LIN-W-DAMP",
+      "source": {
+        "comp": 0,
+        "edition": 1,
+        "issuance": null
+      },
+      "title": "样件乙·新版重裁件"
+    }
+  ],
+  "format": "platedoc-placement-v1",
+  "issued_at": "2026-12-01T09:12:00+08:00",
+  "public_key": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+  "signature_hex": "81914ebcb4ff7fb69ee759f96a031a8070f00fdd7b01c62f06f36e5d172cc7a2180fff215b002de6a9389b4fe8b40b63f3713267ea53fd1c63f4daac58d8430d",
+  "work_order_id": "WO-FIRE-CONFLICT-LINING"
+}

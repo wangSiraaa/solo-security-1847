@@ -1,0 +1,65 @@
+{
+  "comps": [
+    0
+  ],
+  "editions": [
+    0,
+    1
+  ],
+  "entries": 2,
+  "manifest_verified": true,
+  "notes": [
+    "PNG: 8-bit RGB, non-interlaced, chunks IHDR/IDAT/IEND only.",
+    "No edition metadata is embedded in any PNG.",
+    "Within a composition every edition is identical except its marks.",
+    "Protected colour patches keep fixed values; marks avoid them."
+  ],
+  "plate_hashes": {
+    "plate_c0_e0.png": "b17f1a75ebbf70ab1e823eef142f81d98ee894e5a5f2c971330ea8594350c2e1",
+    "plate_c0_e1.png": "edbdc506c319d14ed08264a00288da3c359669657f285145f5e82985a37c3d21"
+  },
+  "protected_colours": [
+    [
+      196,
+      140,
+      92
+    ],
+    [
+      200,
+      144,
+      96
+    ],
+    [
+      72,
+      156,
+      180
+    ],
+    [
+      76,
+      160,
+      184
+    ]
+  ],
+  "protected_mark_safety_min_distance": 108,
+  "protected_rects": [
+    [
+      96,
+      96,
+      320,
+      256
+    ],
+    [
+      832,
+      576,
+      1120,
+      800
+    ],
+    [
+      448,
+      384,
+      672,
+      544
+    ]
+  ],
+  "public_key": "82996a7424f1e993fbb6da95ddb285cf079685f8b88b4bc3359c962e65983474"
+}

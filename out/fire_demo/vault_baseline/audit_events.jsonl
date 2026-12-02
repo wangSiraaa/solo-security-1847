@@ -1,0 +1,2 @@
+{"at":"2026-12-01T18:30:12+00:00","kind":"receipt_persisted","receipt_id":"RCV-0ed7c2c2f381","work_order_id":"WO-FIRE-BASE-001"}
+{"at":"2026-12-01T18:30:13+00:00","kind":"duplicate_work_order_replayed_from_receipt","receipt_id":"RCV-0ed7c2c2f381","seq":1,"work_order_id":"WO-FIRE-BASE-001"}

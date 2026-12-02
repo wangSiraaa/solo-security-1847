@@ -1,0 +1,90 @@
+{
+  "boxes": [
+    {
+      "box_id": "BOX_W",
+      "inspected": true,
+      "linings": [
+        "LIN-STANDARD",
+        "LIN-DAMP",
+        "LIN-W-DAMP"
+      ],
+      "name": "西防火盒",
+      "slots": [
+        {
+          "capacity_mm": [
+            360,
+            300
+          ],
+          "label": "库藏方乙册系·西盒既有备份",
+          "occupied_by": "OLD-YI-W",
+          "occupied_item_id": "OLD-YI-PIECE-W",
+          "occupied_receipt_id": "RCV-OLD-YI-W",
+          "occupied_work_order_id": "WO-OLD-YI-W",
+          "slot_id": "W-OLD",
+          "status": "available"
+        },
+        {
+          "capacity_mm": [
+            360,
+            300
+          ],
+          "slot_id": "W-01",
+          "status": "available"
+        }
+      ],
+      "status": "open",
+      "zone_id": "ZONE_W"
+    },
+    {
+      "box_id": "BOX_E",
+      "inspected": true,
+      "linings": [
+        "LIN-STANDARD",
+        "LIN-DAMP",
+        "LIN-E-DAMP"
+      ],
+      "name": "东防火盒",
+      "slots": [
+        {
+          "capacity_mm": [
+            360,
+            300
+          ],
+          "label": "库藏方乙册系·东盒既有备份",
+          "occupied_by": "OLD-YI-E",
+          "occupied_item_id": "OLD-YI-PIECE-E",
+          "occupied_receipt_id": "RCV-OLD-YI-E",
+          "occupied_work_order_id": "WO-OLD-YI-E",
+          "slot_id": "E-OLD",
+          "status": "available"
+        },
+        {
+          "capacity_mm": [
+            360,
+            300
+          ],
+          "slot_id": "E-01",
+          "status": "available"
+        }
+      ],
+      "status": "closed",
+      "zone_id": "ZONE_E"
+    }
+  ],
+  "custodian": "保管人·周慎（已检防火盒）",
+  "format": "fire-cabinet-inventory-v1",
+  "inspected": true,
+  "inventory_version": 13,
+  "zone_availability": {
+    "ZONE_E": {
+      "available": false,
+      "inspection": "临时关闭",
+      "name": "东火隔区"
+    },
+    "ZONE_W": {
+      "available": true,
+      "inspection": "已检/区域可用清单在册",
+      "name": "西火隔区"
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "events": [
+    {
+      "at": "2026-12-01T01:20:00+00:00",
+      "kind": "signing_confirmed",
+      "receipt_id": "RCV-37d879c6e112",
+      "seq": 1,
+      "slots": [
+        "W-01",
+        "E-01"
+      ],
+      "strategy": "isolated_snapshot",
+      "work_order_id": "APP-NC-1"
+    },
+    {
+      "at": "2026-12-01T01:20:00+00:00",
+      "kind": "signing_confirmed",
+      "receipt_id": "RCV-335af85263bc",
+      "seq": 2,
+      "slots": [
+        "W-02",
+        "E-02"
+      ],
+      "strategy": "isolated_snapshot",
+      "work_order_id": "APP-NC-2"
+    },
+    {
+      "at": "2026-12-01T01:20:00+00:00",
+      "kind": "signing_confirmed",
+      "receipt_id": "RCV-1afadd8bec33",
+      "seq": 3,
+      "slots": [
+        "W-03"
+      ],
+      "strategy": "isolated_snapshot",
+      "work_order_id": "RACE-D"
+    },
+    {
+      "at": "2026-12-01T01:20:00+00:00",
+      "conflicts": [
+        {
+          "problem": "occupied by RCV-1afadd8bec33/RACE-D",
+          "slot_id": "W-03"
+        }
+      ],
+      "kind": "plan_reconcile_failed",
+      "plan_id": "PLAN-29b96476036f",
+      "seq": 4,
+      "work_order_id": "RACE-C"
+    },
+    {
+      "at": "2026-12-01T01:20:00+00:00",
+      "kind": "signing_confirmed",
+      "receipt_id": "RCV-f4cd705a6b70",
+      "seq": 5,
+      "slots": [
+        "W-04"
+      ],
+      "strategy": "isolated_snapshot",
+      "work_order_id": "RACE-C"
+    },
+    {
+      "at": "2026-12-01T01:20:00+00:00",
+      "kind": "reservation_created",
+      "reservation_id": "RSV-76f4bf15d91c",
+      "seq": 6,
+      "slot_ids": [
+        "W-05",
+        "E-03"
+      ],
+      "work_order_id": "APP-EAGER-3"
+    },
+    {
+      "at": "2026-12-01T01:20:00+00:00",
+      "kind": "signing_confirmed",
+      "receipt_id": "RCV-3878fed5b00d",
+      "seq": 7,
+      "slots": [
+        "W-05",
+        "E-03"
+      ],
+      "strategy": "eager_reservation",
+      "work_order_id": "APP-EAGER-3"
+    }
+  ],
+  "format": "fire-vault-state-v1",
+  "occupancy": {
+    "E-01": {
+      "item_id": "nc1_b",
+      "protected_item_id": "PI-NC1-B",
+      "receipt_id": "RCV-37d879c6e112",
+      "series_id": "SER-NC-1",
+      "slot_id": "E-01",
+      "source": "confirmed_receipt",
+      "work_order_id": "APP-NC-1"
+    },
+    "E-02": {
+      "item_id": "nc2_b",
+      "protected_item_id": "PI-NC2-B",
+      "receipt_id": "RCV-335af85263bc",
+      "series_id": "SER-NC-2",
+      "slot_id": "E-02",
+      "source": "confirmed_receipt",
+      "work_order_id": "APP-NC-2"
+    },
+    "E-03": {
+      "item_id": "eager_b",
+      "protected_item_id": "PI-EAGER-B",
+      "receipt_id": "RCV-3878fed5b00d",
+      "series_id": "SER-EAGER",
+      "slot_id": "E-03",
+      "source": "confirmed_receipt",
+      "work_order_id": "APP-EAGER-3"
+    },
+    "E-OLD": {
+      "item_id": "OLD-YI-PIECE-E",
+      "occupant": "OLD-YI-E",
+      "receipt_id": "RCV-OLD-YI-E",
+      "slot_id": "E-OLD",
+      "source": "warehouse_inventory",
+      "work_order_id": "WO-OLD-YI-E"
+    },
+    "W-01": {
+      "item_id": "nc1_a",
+      "protected_item_id": "PI-NC1-A",
+      "receipt_id": "RCV-37d879c6e112",
+      "series_id": "SER-NC-1",
+      "slot_id": "W-01",
+      "source": "confirmed_receipt",
+      "work_order_id": "APP-NC-1"
+    },
+    "W-02": {
+      "item_id": "nc2_a",
+      "protected_item_id": "PI-NC2-A",
+      "receipt_id": "RCV-335af85263bc",
+      "series_id": "SER-NC-2",
+      "slot_id": "W-02",
+      "source": "confirmed_receipt",
+      "work_order_id": "APP-NC-2"
+    },
+    "W-03": {
+      "item_id": "race_d",
+      "protected_item_id": "PI-RACE-D",
+      "receipt_id": "RCV-1afadd8bec33",
+      "series_id": "SER-RACE-D",
+      "slot_id": "W-03",
+      "source": "confirmed_receipt",
+      "work_order_id": "RACE-D"
+    },
+    "W-04": {
+      "item_id": "race_c",
+      "protected_item_id": "PI-RACE-C",
+      "receipt_id": "RCV-f4cd705a6b70",
+      "series_id": "SER-RACE-C",
+      "slot_id": "W-04",
+      "source": "confirmed_receipt",
+      "work_order_id": "RACE-C"
+    },
+    "W-05": {
+      "item_id": "eager_a",
+      "protected_item_id": "PI-EAGER-A",
+      "receipt_id": "RCV-3878fed5b00d",
+      "series_id": "SER-EAGER",
+      "slot_id": "W-05",
+      "source": "confirmed_receipt",
+      "work_order_id": "APP-EAGER-3"
+    },
+    "W-OLD": {
+      "item_id": "OLD-YI-PIECE-W",
+      "occupant": "OLD-YI-W",
+      "receipt_id": "RCV-OLD-YI-W",
+      "slot_id": "W-OLD",
+      "source": "warehouse_inventory",
+      "work_order_id": "WO-OLD-YI-W"
+    }
+  },
+  "receipt_count": 5,
+  "reservations": {},
+  "state_version": 6,
+  "work_orders": [
+    "APP-EAGER-3",
+    "APP-NC-1",
+    "APP-NC-2",
+    "RACE-C",
+    "RACE-D"
+  ]
+}

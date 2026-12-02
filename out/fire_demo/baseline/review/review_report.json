@@ -1,0 +1,341 @@
+{
+  "pieces": [
+    {
+      "attribution": [
+        {
+          "comp": 0,
+          "edition": 0,
+          "localisation": {
+            "affine": {
+              "A": [
+                [
+                  0.0,
+                  0.5
+                ],
+                [
+                  -0.5,
+                  0.0
+                ]
+              ],
+              "max_residual_px": 0.0,
+              "n_corr": 6,
+              "scale_piece_to_orig": 0.5
+            },
+            "bbox_original": [
+              448,
+              592,
+              736,
+              848
+            ],
+            "n_marks_used": 6
+          },
+          "n_marks": 6,
+          "tiles": [
+            81,
+            82,
+            83,
+            91,
+            92,
+            93
+          ]
+        }
+      ],
+      "crc_failures": 0,
+      "distinct_content_evidence": 6,
+      "localisation": {
+        "affine": {
+          "A": [
+            [
+              0.0,
+              0.5
+            ],
+            [
+              -0.5,
+              0.0
+            ]
+          ],
+          "max_residual_px": 0.0,
+          "n_corr": 6,
+          "scale_piece_to_orig": 0.5
+        },
+        "bbox_original": [
+          448,
+          592,
+          736,
+          848
+        ],
+        "n_marks_used": 6
+      },
+      "mark_regions": [
+        {
+          "block": [
+            15,
+            21
+          ],
+          "region": [
+            480,
+            672,
+            512,
+            704
+          ],
+          "tile": 81
+        },
+        {
+          "block": [
+            18,
+            21
+          ],
+          "region": [
+            576,
+            672,
+            608,
+            704
+          ],
+          "tile": 82
+        },
+        {
+          "block": [
+            21,
+            21
+          ],
+          "region": [
+            672,
+            672,
+            704,
+            704
+          ],
+          "tile": 83
+        },
+        {
+          "block": [
+            15,
+            24
+          ],
+          "region": [
+            480,
+            768,
+            512,
+            800
+          ],
+          "tile": 91
+        },
+        {
+          "block": [
+            18,
+            24
+          ],
+          "region": [
+            576,
+            768,
+            608,
+            800
+          ],
+          "tile": 92
+        },
+        {
+          "block": [
+            21,
+            24
+          ],
+          "region": [
+            672,
+            768,
+            704,
+            800
+          ],
+          "tile": 93
+        }
+      ],
+      "marks_detected": 6,
+      "marks_valid": 6,
+      "needs_another_sample": false,
+      "notes": [],
+      "original_range": [
+        448,
+        592,
+        736,
+        848
+      ],
+      "piece_id": "sample_a",
+      "protected_overlap": false,
+      "size": [
+        512,
+        576
+      ],
+      "source_sha256": "644cae12f962c09c80b4aee757a1de3eb99323fe237200c95d948057545c7c15",
+      "verdict": "attributed"
+    },
+    {
+      "attribution": [
+        {
+          "comp": 0,
+          "edition": 1,
+          "localisation": {
+            "affine": {
+              "A": [
+                [
+                  -1.0,
+                  -0.0
+                ],
+                [
+                  -0.0,
+                  -1.0
+                ]
+              ],
+              "max_residual_px": 0.0,
+              "n_corr": 6,
+              "scale_piece_to_orig": 1.0
+            },
+            "bbox_original": [
+              480,
+              592,
+              768,
+              848
+            ],
+            "n_marks_used": 6
+          },
+          "n_marks": 6,
+          "tiles": [
+            80,
+            81,
+            82,
+            89,
+            90,
+            91
+          ]
+        }
+      ],
+      "crc_failures": 0,
+      "distinct_content_evidence": 6,
+      "localisation": {
+        "affine": {
+          "A": [
+            [
+              -1.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              -1.0
+            ]
+          ],
+          "max_residual_px": 0.0,
+          "n_corr": 6,
+          "scale_piece_to_orig": 1.0
+        },
+        "bbox_original": [
+          480,
+          592,
+          768,
+          848
+        ],
+        "n_marks_used": 6
+      },
+      "mark_regions": [
+        {
+          "block": [
+            16,
+            21
+          ],
+          "region": [
+            512,
+            672,
+            544,
+            704
+          ],
+          "tile": 80
+        },
+        {
+          "block": [
+            19,
+            21
+          ],
+          "region": [
+            608,
+            672,
+            640,
+            704
+          ],
+          "tile": 81
+        },
+        {
+          "block": [
+            22,
+            21
+          ],
+          "region": [
+            704,
+            672,
+            736,
+            704
+          ],
+          "tile": 82
+        },
+        {
+          "block": [
+            16,
+            24
+          ],
+          "region": [
+            512,
+            768,
+            544,
+            800
+          ],
+          "tile": 89
+        },
+        {
+          "block": [
+            19,
+            24
+          ],
+          "region": [
+            608,
+            768,
+            640,
+            800
+          ],
+          "tile": 90
+        },
+        {
+          "block": [
+            22,
+            24
+          ],
+          "region": [
+            704,
+            768,
+            736,
+            800
+          ],
+          "tile": 91
+        }
+      ],
+      "marks_detected": 6,
+      "marks_valid": 6,
+      "needs_another_sample": false,
+      "notes": [],
+      "original_range": [
+        480,
+        592,
+        768,
+        848
+      ],
+      "piece_id": "sample_b",
+      "protected_overlap": false,
+      "size": [
+        288,
+        256
+      ],
+      "source_sha256": "7b4fd4ce75bfd7444cbedf03541fa88461445e50928d0dc5ae8d06a7a55496d1",
+      "verdict": "attributed"
+    }
+  ],
+  "summary": {
+    "attributed": 2,
+    "issuance": "/workspace/out/fire_demo/issuance",
+    "manifest_signature_valid": true,
+    "need_another_sample": 0,
+    "pieces_reviewed": 2
+  }
+}

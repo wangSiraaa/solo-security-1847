@@ -1,0 +1,147 @@
+{
+  "diagnostics": {
+    "item_diagnostics": [
+      {
+        "candidate_count": 1,
+        "candidate_slots": [
+          "W-01"
+        ],
+        "exclusion_notes": [],
+        "piece_id": "sample_a",
+        "series_id": "SER-HUA-C0-BACKUP"
+      },
+      {
+        "candidate_count": 1,
+        "candidate_slots": [
+          "W-01"
+        ],
+        "exclusion_notes": [],
+        "piece_id": "sample_b",
+        "series_id": "SER-HUA-C0-BACKUP"
+      }
+    ],
+    "message": "same-series backups cannot be separated into different fire zones under the lining/permission restrictions",
+    "reason_codes": [
+      "no_unique_slot_assignment",
+      "same_series_zone_separation_impossible"
+    ],
+    "series_conflicts": [
+      {
+        "allowed_zones": {
+          "sample_a": [
+            "ZONE_W"
+          ],
+          "sample_b": [
+            "ZONE_W"
+          ]
+        },
+        "pieces": [
+          "sample_a",
+          "sample_b"
+        ],
+        "rule": "same backup album series must occupy different fire-separated zones",
+        "series_id": "SER-HUA-C0-BACKUP"
+      }
+    ]
+  },
+  "gate": {
+    "accepted": [
+      {
+        "allowed_box_ids": null,
+        "allowed_zone_ids": null,
+        "backup_role": "primary",
+        "constraint_reasons": {
+          "case": null,
+          "handover": "same_series_different_fire_zones",
+          "placement": "无受潮修补标签"
+        },
+        "dimensions_mm": [
+          144.0,
+          128.0
+        ],
+        "indivisible_protected_item": true,
+        "name": "样件甲·c0-e0 签版正本",
+        "piece_id": "sample_a",
+        "placement_at": "2026-12-01T09:10:00+08:00",
+        "protected_item_id": "PI-HUA-C0-E0",
+        "protected_item_title": "《教学纹样》c0 册系 e0 签版正本（样件甲）",
+        "repair_labels": [],
+        "required_lining_ids": [
+          "LIN-STANDARD"
+        ],
+        "series_id": "SER-HUA-C0-BACKUP",
+        "series_name": "同构图 c0 互为备份册系（e0/e1）",
+        "verified_source": {
+          "comp": 0,
+          "edition": 0,
+          "issuance": null,
+          "manifest_signature_valid": true,
+          "original_range": [
+            448,
+            592,
+            736,
+            848
+          ],
+          "received_size": [
+            512,
+            576
+          ],
+          "source_sha256": "644cae12f962c09c80b4aee757a1de3eb99323fe237200c95d948057545c7c15"
+        }
+      },
+      {
+        "allowed_box_ids": null,
+        "allowed_zone_ids": null,
+        "backup_role": "backup",
+        "constraint_reasons": {
+          "case": null,
+          "handover": "same_series_different_fire_zones",
+          "placement": "落位结果记录受潮修补标签，配普通通用防潮衬层 LIN-DAMP；东西盒均有"
+        },
+        "dimensions_mm": [
+          144.0,
+          128.0
+        ],
+        "indivisible_protected_item": true,
+        "name": "样件乙·c0-e1 实裁互备本",
+        "piece_id": "sample_b",
+        "placement_at": "2026-12-01T09:10:00+08:00",
+        "protected_item_id": "PI-HUA-C0-E1",
+        "protected_item_title": "《教学纹样》c0 册系 e1 实裁互备本（样件乙）",
+        "repair_labels": [
+          "damp_repair"
+        ],
+        "required_lining_ids": [
+          "LIN-DAMP"
+        ],
+        "series_id": "SER-HUA-C0-BACKUP",
+        "series_name": "同构图 c0 互为备份册系（e0/e1）",
+        "verified_source": {
+          "comp": 0,
+          "edition": 1,
+          "issuance": null,
+          "manifest_signature_valid": true,
+          "original_range": [
+            480,
+            592,
+            768,
+            848
+          ],
+          "received_size": [
+            288,
+            256
+          ],
+          "source_sha256": "7b4fd4ce75bfd7444cbedf03541fa88461445e50928d0dc5ae8d06a7a55496d1"
+        }
+      }
+    ],
+    "evaluated_at": "2026-12-01T09:15:00+08:00",
+    "format": "fire-vault-gate-v1",
+    "held": [],
+    "placement_signature_valid": true,
+    "request_sha256": "035b8cb72278fdae2f6ea0616a21ae1ea16aa1ef67d751edfcdd1798109d51ce",
+    "status": "ready",
+    "work_order_id": "WO-FIRE-EAST-CLOSED"
+  },
+  "status": "no_feasible_plan"
+}

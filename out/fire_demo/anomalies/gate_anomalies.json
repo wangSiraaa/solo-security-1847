@@ -1,0 +1,35 @@
+{
+  "declaration_conflict": [
+    {
+      "declared_source": {
+        "comp": 1,
+        "edition": 0,
+        "issuance": "out/fire_demo/issuance"
+      },
+      "piece_id": "sample_a",
+      "reason": "验源与所需备份/成套声明冲突: comp handover=1 verified=0",
+      "reason_code": "backup_declaration_conflict",
+      "series_id": "SER-HUA-C0-BACKUP",
+      "verified_source": {
+        "comp": 0,
+        "edition": 0
+      }
+    }
+  ],
+  "missing_piece": [
+    {
+      "piece_id": "missing_piece",
+      "reason": "工单列明的片件缺失，无法交柜",
+      "reason_code": "missing_piece"
+    }
+  ],
+  "unclear_source": [
+    {
+      "needs_another_sample": true,
+      "piece_id": "unclear_piece",
+      "reason": "验版结论为 undecidable；看不出确切版次来源，不得猜版",
+      "reason_code": "source_unresolved",
+      "verdict": "undecidable"
+    }
+  ]
+}
